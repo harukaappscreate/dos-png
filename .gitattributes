@@ -1,0 +1,7 @@
+# The picture and the page are the same bytes: git must not change line ends in them
+dos.html binary
+letter.html binary
+*.png binary
+*.gif binary
+*.bin binary
+assets/msdos/* binary

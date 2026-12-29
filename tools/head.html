@@ -1,0 +1,119 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dos.png: a picture that is still switched on / 電源が入ったままの絵</title>
+<style>
+/* The bytes of the PNG before this page become strange letters in the body.
+   They have no size here, and the script takes them away. */
+body{font-size:0;line-height:0;color:transparent;background:#111;margin:0;
+ font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+#app{font-size:15px;line-height:1.6;color:#eee;max-width:640px;margin:0 auto;padding:10px}
+#cv{display:block;width:100%;height:auto;background:#000;image-rendering:pixelated;
+ touch-action:manipulation;cursor:pointer;outline:1px solid #444}
+@media (min-width:1000px) and (min-height:860px) and (min-resolution:2dppx){#app{max-width:960px}} /* every dot 3 x 3 */
+@media (max-width:660px) and (max-resolution:1.4dppx){#cv{image-rendering:auto}} /* too few dots for every line of a letter */
+#msg{min-height:1.6em;margin:8px 0 2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #666;background:#222;color:#eee;cursor:pointer}
+button:active{background:#444}
+:is(button,input,summary):focus-visible{outline:2px solid #fc9;outline-offset:2px}
+#txt{flex:1 1 220px;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid #666;background:#000;color:#eee;font-family:ui-monospace,monospace}
+.warn{color:#fc9}
+.help{color:#bbb}
+code{color:#eee;font-family:ui-monospace,monospace}
+details{color:#bbb;margin:8px 0}
+details pre{white-space:pre-wrap;word-break:break-word;background:#1a1a1a;border:1px solid #444;padding:10px;font-size:12px}
+summary{cursor:pointer;color:#eee}
+</style>
+<div id="app">
+<canvas id="cv" width="640" height="400" role="img" aria-label="DOS screen / DOS の画面"></canvas>
+<p id="msg" aria-live="polite">Loading… / 読み込み中…</p>
+<div class="row">
+<input id="txt" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+ aria-label="Type for DOS / DOS に打つ文字" placeholder="Type for DOS / DOS に打つ文字">
+<button id="btnSend" type="button">Send + Enter / 送信＋Enter</button>
+</div>
+<div class="row">
+<button type="button" data-quick="enter">Enter</button>
+<button type="button" data-quick="esc">Esc</button>
+<button type="button" data-quick="ctrlc">Ctrl+C</button>
+<button type="button" data-quick="f6">F6</button>
+<button type="button" data-quick="backspace">⌫ Backspace</button>
+<button type="button" data-quick="tab">Tab</button>
+</div>
+<div class="row">
+<button id="btnPlay" type="button">▶ Play / 再生</button>
+<button id="btnPhoto" type="button">📷 Take a photo (new PNG) / 写真を撮る（新しいPNG）</button>
+<button id="btnReset" type="button">↺ Back to this picture / この絵の瞬間に戻る</button>
+</div>
+<p class="warn">⚠ A photo holds the memory and the disk of the PC: the files you made, and what you typed,
+sometimes even after you deleted it. Think of that before you give a photo to someone. /
+写真には、パソコンのメモリとディスクが丸ごと入ります。作ったファイルも、打った文字も入り、消した文字が残っていることもあります。
+人に渡す前に、思い出してください。</p>
+<p class="help">This page is a PNG picture. The PC in it is still switched on, with MS-DOS 4.00 from 1988.
+Try <code>DIR</code>, <code>VER</code> or <code>TYPE CONFIG.SYS</code>. To write a letter: <code>COPY CON LETTER.TXT</code>, Enter,
+your lines, then F6 and Enter. Now take a photo: the letter is inside. Rename the photo to <b>.html</b>, open it,
+and <code>TYPE LETTER.TXT</code> shows the letter. DOS knows English letters only.</p>
+<p class="help">Send a photo as a file. X and other services make pictures anew, and the PC in it gets lost.
+A picture with the name .html is a program: open only those from people you trust.
+Nothing is sent anywhere, everything runs in this file. Unofficial, not connected with Microsoft, no warranty.</p>
+<p class="help">このページは PNG の絵です。中のパソコンは電源が入ったままで、1988 年の MS-DOS 4.00 が動いています。
+<code>DIR</code>、<code>VER</code>、<code>TYPE CONFIG.SYS</code> などを打ってみてください。手紙を書くには、
+<code>COPY CON LETTER.TXT</code> と Enter、続けて文、最後に F6 と Enter。ここで写真を撮ると、手紙も中に入ります。
+写真の名前を <b>.html</b> に変えて開き、<code>TYPE LETTER.TXT</code> と打つと読めます。DOS で使えるのは英字と記号だけです。</p>
+<p class="help">写真は、ファイルのまま渡してください。X などに貼ると絵が作り直されて、中のパソコンが消えます。
+名前を .html にした絵は、プログラムです。信じられる人からもらった物だけを開いてください。
+外へは何も送りません。全部このファイルの中で動きます。非公式で、Microsoft とは関係ありません。無保証です。</p>
+<p class="help">MS-DOS: Microsoft. Letters on the screen: Spleen by Frederic Cambus. Their licenses are below.
+The PC is that of pyxel-dos by haruka_apps, written with the help of AI (MIT License).</p>
+<details>
+<summary>MS-DOS license (MIT) / MS-DOSのライセンス（MIT）</summary>
+<pre>MIT License
+
+Copyright (c) Microsoft Corporation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE</pre>
+</details>
+<details>
+<summary>Spleen font license (BSD-2-Clause) / Spleenフォントのライセンス（BSD-2-Clause）</summary>
+<pre>Copyright (c) 2018-2026, Frederic Cambus
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+  * Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+
+  * Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS
+BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.</pre>
+</details>
+</div>

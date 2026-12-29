@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>dos-png (unofficial): a picture of a PC that is still switched on</title>
+    <meta name="description" content="A screenshot of MS-DOS. Change the end of its name from .png to .html, open it in a browser, and go on typing." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://harukaappscreate.github.io/dos-png/" />
+    <meta property="og:title" content="dos-png: a picture of a PC that is still switched on" />
+    <meta property="og:description" content="Change the end of its name from .png to .html, and go on typing in MS-DOS. A letter is in the picture, too." />
+    <meta property="og:image" content="https://harukaappscreate.github.io/dos-png/images/card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="images/icon.png" />
+    <style>
+      /* A photo print on the beige of an office PC */
+      :root { --case: #d3ccb8; --key: #efeadb; --edge: #9c947c; --ink: #26231b; --print: #fcfcfa; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--case); color: var(--ink); font: 17px/1.7 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+      main { max-width: 760px; margin: 0 auto; padding: 30px 20px 60px; }
+      a { color: inherit; text-underline-offset: 3px; }
+      h1 { margin: 0 0 6px; font-size: clamp(28px, 6vw, 42px); line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; max-width: 15em; }
+      h2 { margin: 44px 0 8px; font-size: 21px; }
+      p { margin: 0 0 14px; }
+      .lead { max-width: 35em; }
+      #photo { margin: 26px 0 0; padding: 14px 14px 0; background: var(--print); box-shadow: 0 1px 0 var(--edge), 0 10px 24px -12px #26231b99; }
+      #stage img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+      @media (max-width: 680px) and (max-resolution: 1.4dppx) { #stage img { image-rendering: auto; } } /* too few dots of the screen for every line of a letter */
+      #stage iframe { display: block; width: 100%; height: min(900px, 88vh); border: 0; background: #111; }
+      #name { display: flex; flex-wrap: wrap; align-items: center; padding: 14px 2px 16px; font: 600 22px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+      .key { font: inherit; color: var(--ink); background: var(--key); border: 1px solid var(--edge); border-bottom-width: 4px; border-radius: 5px; padding: 5px 12px; min-height: 44px; cursor: pointer; text-decoration: none; display: inline-block; }
+      .key:active { border-bottom-width: 1px; translate: 0 3px; }
+      #end { margin-left: 3px; }
+      #hint { font: 15px/1.5 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; margin-left: 14px; }
+      ol { padding-left: 1.4em; margin: 0 0 16px; }
+      li { margin: 0 0 6px; }
+      code, pre { font: 15px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+      pre { overflow-x: auto; background: #000; color: #aaa; padding: 12px 14px; margin: 0 0 14px; }
+      #language { position: absolute; top: 14px; right: 14px; font-size: 15px; font-family: system-ui, sans-serif; }
+      footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--edge); font-size: 15px; }
+      :is(a, button):focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      html[lang="en"] .ja, html[lang="ja"] .en { display: none; }
+      @media (max-width: 560px) { main { padding-top: 72px; } #photo { margin-inline: -10px; padding: 8px 8px 0; } #hint { margin: 8px 0 0; width: 100%; } }
+    </style>
+  </head>
+  <body>
+    <button type="button" id="language" class="key" lang="ja">日本語</button>
+    <main>
+      <h1><span class="en">A picture of a PC that is still switched on</span><span class="ja">電源が入ったままの絵</span></h1>
+      <p class="lead en">This is one PNG file. The PC on it runs MS-DOS from 1988, and it has a letter for you on its disk. Change the end of the name, and you can go on typing.</p>
+      <p class="lead ja">1 枚の PNG ファイルです。写っているパソコンでは 1988 年の MS-DOS が動いていて、ディスクに手紙が入っています。名前の終わりを変えると、続きを打てます。</p>
+      <div id="photo">
+        <div id="stage"><img src="letter.png" width="640" height="400" alt="A black screen of MS-DOS with C:\&gt;TYPE LETTER.TXT and a cursor" /></div>
+        <div id="name"><span>letter</span><button type="button" id="end" class="key" aria-describedby="hint">.png</button><span id="hint"></span></div>
+      </div>
+
+      <h2><span class="en">Do it with the real file</span><span class="ja">本物のファイルでやってみる</span></h2>
+      <ol class="en">
+        <li>Save the picture: <a class="key" href="letter.png" download>letter.png</a></li>
+        <li>Change <code>.png</code> to <code>.html</code> at the end of its name. On Windows, turn on file name extensions in the Explorer first.</li>
+        <li>Open it in a browser, click the picture, and press Enter.</li>
+      </ol>
+      <ol class="ja">
+        <li>絵を保存します：<a class="key" href="letter.png" download>letter.png</a></li>
+        <li>名前の終わりの <code>.png</code> を <code>.html</code> に変えます。Windows では、先にエクスプローラーで「ファイル名拡張子」を表示してください。</li>
+        <li>ブラウザで開いて、絵をクリックして、Enter を押します。</li>
+      </ol>
+
+      <h2><span class="en">Put your own letter in</span><span class="ja">自分の手紙を入れる</span></h2>
+      <pre>C:\&gt;COPY CON LETTER.TXT
+HELLO!
+^Z
+        1 File(s) copied</pre>
+      <p class="en">Type this, with F6 for <code>^Z</code>, and Enter after every line. Then press “Take a photo”. The new PNG has your letter in it. Send it as a file: X and other services make pictures anew, and what is inside gets lost.</p>
+      <p class="ja">このように打ちます。<code>^Z</code> は F6 キー、行の終わりは Enter です。そのあと「写真を撮る」を押すと、手紙が入った新しい PNG ができます。渡すときは、ファイルのまま送ってください。X などに貼ると絵が作り直されて、中身が消えます。</p>
+      <p class="en"><strong>A photo holds the whole memory and disk</strong>, with everything you typed. Sometimes even what you deleted is still there.</p>
+      <p class="ja"><strong>写真には、メモリとディスクが丸ごと入ります。</strong>打った文字が全部残ります。消した文字が残っていることもあります。</p>
+
+      <h2><span class="en">Should you open such a file?</span><span class="ja">こういうファイルを開いて大丈夫？</span></h2>
+      <p class="en">Only if you trust the person it is from: with the name <code>.html</code> it is a program. This one makes no connections, and you can look inside without running it:</p>
+      <p class="ja">信じられる人からもらった物だけにしてください。名前を <code>.html</code> にすると、プログラムになります。ここにある物は、どこへも接続しません。動かさなくても、中を見られます。</p>
+      <pre>python3 tools/look_inside.py letter.png</pre>
+      <p class="en">The tool, the source of everything, and what was tested are on <a href="https://github.com/harukaappscreate/dos-png">GitHub</a>.</p>
+      <p class="ja">この道具と、すべてのソースと、試したことは <a href="https://github.com/harukaappscreate/dos-png">GitHub</a> にあります。</p>
+
+      <footer>
+        <p class="en"><strong>Unofficial hobby project</strong> by haruka_apps, not connected with or endorsed by Microsoft. No warranty. MS-DOS 4.00 is by Microsoft (MIT license), the letters on its screen are Spleen by Frederic Cambus (BSD-2-Clause). <a href="https://github.com/harukaappscreate/dos-png#how-ai-was-used">How AI was used</a>. <a href="https://github.com/harukaappscreate/dos-png#earlier-work-of-this-kind">Others did this before</a>.</p>
+        <p class="ja">haruka_apps による<strong>個人の非公式な作品</strong>です。Microsoft とは関係がなく、承認も受けていません。無保証です。MS-DOS 4.00 は Microsoft（MIT ライセンス）、画面の文字は Frederic Cambus さんの Spleen（BSD-2-Clause）です。<a href="https://github.com/harukaappscreate/dos-png/blob/main/README.ja.md">AI の使い方と、先輩たちの作品</a>は README に書きました。</p>
+      </footer>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id), picture = $("stage").innerHTML;
+      const TEXT = {
+        en: { other: "日本語", png: "← Press here to change the end of the name", html: "Now it is a page. Click the black screen, then press Enter" },
+        ja: { other: "English", png: "← ここを押すと、名前の終わりが変わります", html: "ページになりました。黒い画面をクリックして、Enter を押してください" },
+      };
+      let page = false;
+      function show() { const t = TEXT[document.documentElement.lang]; $("end").textContent = page ? ".html" : ".png"; $("hint").textContent = page ? t.html : t.png; $("language").textContent = t.other; $("language").lang = document.documentElement.lang === "en" ? "ja" : "en"; }
+      $("end").addEventListener("click", () => {
+        page = !page;
+        $("stage").innerHTML = page ? '<iframe src="letter.html" title="letter.html"></iframe>' : picture;
+        show();
+      });
+      $("language").addEventListener("click", () => {
+        document.documentElement.lang = document.documentElement.lang === "en" ? "ja" : "en";
+        try { localStorage.setItem("dos-png-language", document.documentElement.lang); } catch { /* A private window may forget it */ }
+        show();
+      });
+      try { if (localStorage.getItem("dos-png-language") === "ja") document.documentElement.lang = "ja"; } catch { /* Then in English */ }
+      show();
+    </script>
+  </body>
+</html>

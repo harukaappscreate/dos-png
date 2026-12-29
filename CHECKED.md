@@ -1,6 +1,6 @@
 # What was checked, and what was not
 
-Checked on 2026-12-30, by programs in Node.js, Python, Rust and Chrome for Linux. By hand, an earlier build only: see the end.
+Checked on 2026-12-30, by programs in Node.js, Python, Rust and Chrome for Linux, and by the author by hand in Safari and Chrome on a Mac: see the end.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
@@ -25,6 +25,7 @@ Checked on 2026-12-30, by programs in Node.js, Python, Rust and Chrome for Linux
 | No connections | In the same Chrome, a fetch, a picture and a WebSocket to an outside address were tried from inside the page | All three were refused. While DOS ran, the page asked for nothing but itself |
 | The files of MS-DOS | `tools/look_inside.py`, which runs nothing in the picture | `IO.SYS`, `MSDOS.SYS` and `COMMAND.COM` have the SHA-256 sums of the build that [THIRD_PARTY.md](THIRD_PARTY.md) names |
 | The page of the project | Chrome for Linux, at the width of a desktop and of a phone, in English and Japanese | The button changes `.png` to `.html`, and DOS goes on inside the page. Nothing is wider than the screen |
+| Through GitHub and back | After the first upload (`426620e`), a fresh clone was compared with the files that were uploaded, and the files that the public page sends were compared by SHA-256. On the public page, `.png` was changed to `.html` and Enter pressed | All 51 files are the same, `letter.png` and `letter.html` from the page, too. The letter came |
 
 ## Mistakes that were found in the first version
 
@@ -36,7 +37,7 @@ Checked on 2026-12-30, by programs in Node.js, Python, Rust and Chrome for Linux
 
 ## Not checked
 
-- These very files by hand, in any browser. Firefox and Edge have not opened them at all.
+- Firefox and Edge: they have not opened these files at all.
 - A real phone, and renaming the file there. Renaming on Windows.
 - Posting the picture to X or a similar service and taking it back: that the inside gets lost is expected from how they make pictures anew.
 - Other keyboards than an American and a Japanese one.
@@ -47,3 +48,4 @@ Checked on 2026-12-30, by programs in Node.js, Python, Rust and Chrome for Linux
 | Date (Japan) | Browser | File | What happened |
 |---|---|---|---|
 | 2026-12-30, before 06:10 | Safari and Chrome on a Mac | the first version, `letter.png` with the SHA-256 `ddc39378…`, before the PC was replaced | it ran. `dir` was typed, and a photo taken at 06:08:53. It passes the checks of that version |
+| 2026-12-30, 06:53 | Safari and Chrome on a Mac | the present version, after it was published | it works. Details were not noted |
